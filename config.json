@@ -1,0 +1,68 @@
+{
+  "devices": [
+    {
+      "name": "NATGP",
+      "ip": "192.168.56.1",
+      "connection_type": "local",
+      "username": "natha",
+      "password": "riboflavin",
+      "domain": "",
+      "services": [
+        {"name": "W32Time", "display_name": "Windows Time"},
+        {"name": "Spooler", "display_name": "Print Spooler"}
+      ],
+      "processes": [
+        {"name": "explorer.exe", "path": "", "service_related": false},
+        {"name": "notepad.exe", "path": "", "service_related": false}
+      ],
+      "ports": [80, 443, 8080],
+      "network_adapters": ["Ethernet", "Wi-Fi"],
+      "custom_checks": [
+        {
+          "name": "Windows Update Service",
+          "command": "Get-Service wuauserv | Select-Object -ExpandProperty Status"
+        },
+        {
+          "name": "Website Response Test",
+          "command": "try { $response = Invoke-WebRequest -Uri 'http://localhost' -TimeoutSec 10; $response.StatusCode } catch { 'Failed: ' + $_.Exception.Message }"
+        }
+      ]
+    }
+  ],
+  "monitoring": {
+    "ping_timeout": 3,
+    "port_timeout": 5,
+    "winrm_timeout": 30,
+    "retry_attempts": 2,
+    "recovery_enabled": true,
+    "auto_restart_services": true,
+    "auto_restart_processes": true,
+    "network_reset_enabled": false,
+    "parallel_monitoring": true,
+    "health_check_interval": 300
+  },
+  "logging": {
+    "log_file": "monitoring.log",
+    "csv_file": "monitoring_history.csv",
+    "level": "INFO",
+    "max_log_size_mb": 50,
+    "backup_count": 5,
+    "enable_debug": false
+  },
+  "alerts": {
+    "email_enabled": false,
+    "email_smtp": "smtp.company.com",
+    "email_port": 587,
+    "email_user": "monitoring@company.com",
+    "email_password": "EmailPassword123!",
+    "email_recipients": ["admin@company.com", "it-team@company.com"],
+    "windows_event_log": true,
+    "event_log_source": "WindowsNetworkMonitoring"
+  },
+  "recovery_options": {
+    "max_restart_attempts": 3,
+    "restart_delay_seconds": 30,
+    "escalation_enabled": false,
+    "escalation_email": "critical@company.com"
+  }
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Windows Monitoring Dashboard</title>
+    <meta http-equiv="refresh" content="5"> <!-- refresh every 5 seconds -->
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #333; padding: 5px; text-align: left; }
+        th { background-color: #eee; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <h1>Windows Monitoring Dashboard</h1>
+    <table>
+        <tr>
+            <th>Timestamp</th>
+            <th>Device</th>
+            <th>Check Type</th>
+            <th>Target</th>
+            <th>Status</th>
+        </tr>
+        {% for row in history %}
+        <tr>
+            <td>{{ row['Timestamp'] }}</td>
+            <td>{{ row['Device'] }}</td>
+            <td>{{ row['Check Type'] }}</td>
+            <td>{{ row['Target'] }}</td>
+            <td>{{ row['Status'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

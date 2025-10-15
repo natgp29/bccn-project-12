@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+.DS_Store
+*.log
+*.sqlite3
+
+# PowerShell scripts backups
+*.ps1~
+*.tmp
+
+# Windows files
+Thumbs.db
+desktop.ini
+
+# CSV history and runtime data
+monitoring_history.csv
+
+# IDE and editor files
+.vscode/
+.idea/
